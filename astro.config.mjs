@@ -5,7 +5,8 @@ import react from '@astrojs/react';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'http://audit.corytrimm.com',
+  site: 'https://mksruralservices.com',
+  output: 'static', // Ensure static site generation (no server required)
   vite: {
       plugins: [tailwindcss()]
 	},
