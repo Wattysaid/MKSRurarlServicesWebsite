@@ -1,0 +1,127 @@
+---
+import Layout from '../layouts/main.astro';
+import Header from '@/components/layout/Header';
+import Footer from '@/components/layout/Footer';
+
+const seo = {
+  title: 'About MKS Rural Services | Friendly HVAC Experts in Fernvale',
+  description: 'Discover the mission, vision, and core values guiding MKS Rural Services — family-owned refrigeration and air conditioning specialists serving the Lockyer Valley and Somerset Regions.',
+  image: '/og-image.png',
+  canonicalURL: Astro.site + Astro.url.pathname,
+};
+
+const coreValues = [
+  {
+    title: 'Customer-centric craftsmanship',
+    detail: 'We listen first, plan meticulously, and deliver quality that keeps clients confident in every decision.'
+  },
+  {
+    title: 'Safety & community',
+    detail: 'Flexible scheduling, thorough risk checks, and a promise that everyone — clients and crew — gets home safe.'
+  },
+  {
+    title: 'Reliability & teamwork',
+    detail: 'We back each other up, share know-how, and stay transparent about timelines, pricing, and progress.'
+  },
+  {
+    title: 'Authentic hospitality',
+    detail: 'Friendly chats, straight answers, and a country attitude that treats every customer like a neighbour.'
+  }
+];
+---
+
+<Layout {...seo}>
+  <Header />
+  <main class="bg-white">
+    <section class="bg-gradient-to-b from-sky-50 via-white to-slate-100 py-20">
+      <div class="container mx-auto max-w-5xl px-4 text-center space-y-4">
+        <p class="text-sm font-semibold tracking-wide text-sky-700 uppercase">Our Story</p>
+        <h1 class="text-3xl md:text-5xl font-bold text-slate-900">Family-owned HVAC with a genuine country attitude</h1>
+        <p class="text-lg text-slate-700">
+          MKS Rural Services was founded in Fernvale by Mark Sherwood — a refrigeration and air conditioning specialist with more than 25 years in the field. The business grew through word of mouth, one neighbourly conversation at a time.
+        </p>
+      </div>
+    </section>
+
+    <section class="py-16">
+      <div class="container mx-auto max-w-5xl px-4 grid gap-12 md:grid-cols-2 items-start">
+        <div class="space-y-6">
+          <h2 class="text-2xl md:text-3xl font-bold text-slate-900">Mission: quality over speed, people over profit</h2>
+          <p class="text-base text-slate-700">
+            We exist to deliver friendly, reliable, country-style HVAC solutions that leave customers feeling cared for — never rushed out the door. That means we encourage our team to ask for help, double-check their work, and focus on craftsmanship.
+          </p>
+          <p class="text-base text-slate-700">
+            You will hear us say “no worries, we’ll bend over backwards to get you sorted” often because we mean it. The job is complete when your equipment is safe, efficient, and ready for Queensland conditions.
+          </p>
+        </div>
+        <div class="rounded-2xl border border-slate-200 bg-slate-50 p-8 space-y-6">
+          <div>
+            <p class="text-sm text-slate-500 uppercase tracking-wide">Fast Facts</p>
+            <div class="mt-4 grid grid-cols-2 gap-4 text-left text-slate-800">
+              <div>
+                <p class="text-3xl font-bold text-sky-600">Fernvale</p>
+                <p class="text-sm text-slate-600">Proudly based in rural Queensland</p>
+              </div>
+              <div>
+                <p class="text-3xl font-bold text-sky-600">25+ yrs</p>
+                <p class="text-sm text-slate-600">Refrigeration &amp; AC expertise</p>
+              </div>
+              <div>
+                <p class="text-3xl font-bold text-sky-600">QBCC</p>
+                <p class="text-sm text-slate-600">Mechanical services licence</p>
+              </div>
+              <div>
+                <p class="text-3xl font-bold text-sky-600">Mobile</p>
+                <p class="text-sm text-slate-600">Workshop-on-wheels for on-site fixes</p>
+              </div>
+            </div>
+          </div>
+          <div>
+            <p class="text-sm text-slate-500 uppercase tracking-wide">Vision for 2035</p>
+            <p class="mt-3 text-base text-slate-700">
+              Become the most recognised HVAC partner in the Lockyer Valley and Somerset Regions, known for friendly service, strong apprenticeships, and a financially stable crew that responds quickly when locals call.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-16 bg-slate-50">
+      <div class="container mx-auto max-w-5xl px-4 space-y-8">
+        <h2 class="text-2xl md:text-3xl font-bold text-slate-900 text-center">Core values guiding every visit</h2>
+        <div class="grid gap-8 md:grid-cols-2">
+          {coreValues.map((value) => (
+            <div key={value.title} class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+              <h3 class="text-xl font-semibold text-slate-900">{value.title}</h3>
+              <p class="mt-2 text-base text-slate-700">{value.detail}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="py-16">
+      <div class="container mx-auto max-w-5xl px-4 grid gap-12 md:grid-cols-2 items-start">
+        <div class="space-y-4">
+          <h2 class="text-2xl md:text-3xl font-bold text-slate-900">Growing with apprentices and community goals</h2>
+          <p class="text-base text-slate-700">
+            Mark’s long-term goal is to shift into a mentoring role, bringing on apprentices and additional tradespeople so client wait times shrink and local jobs grow. We are building a healthy cash buffer to invest in training, new service vehicles, and safer tooling.
+          </p>
+          <p class="text-base text-slate-700">
+            Every service contract or maintenance agreement we sign strengthens this plan — helping us remain responsive during seasonal surges while keeping pricing fair for households, farms, and commercial clients.
+          </p>
+        </div>
+        <div class="rounded-2xl border border-slate-200 bg-slate-50 p-8 space-y-4">
+          <h3 class="text-xl font-semibold text-slate-900">Ways we give back</h3>
+          <ul class="space-y-3 text-base text-slate-700">
+            <li>• Flexible scheduling so staff can support family commitments.</li>
+            <li>• Prioritised assistance for elderly and vulnerable neighbours during heatwaves.</li>
+            <li>• Sharing maintenance advice through community talks and Facebook updates.</li>
+            <li>• Apprenticeship pathways for local school leavers keen on HVAC careers.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Layout>

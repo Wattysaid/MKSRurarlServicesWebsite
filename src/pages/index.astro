@@ -1,0 +1,15 @@
+---
+import Layout from '../layouts/main.astro';
+import MksApp from '../components/MksApp';
+
+const seo = {
+  title: 'MKS Rural Services | Refrigeration & HVAC Experts in Queensland',
+  description: 'Family-owned, fully licensed refrigeration and air conditioning specialists providing repairs, installations, and maintenance across the Lockyer Valley, Somerset Region, and greater Queensland.',
+  image: '/og-image.png',
+  canonicalURL: Astro.site + Astro.url.pathname,
+};
+---
+
+<Layout {...seo}>
+  <MksApp client:load />
+</Layout>

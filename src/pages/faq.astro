@@ -1,0 +1,82 @@
+---
+import Layout from '../layouts/main.astro';
+import Header from '@/components/layout/Header';
+import Footer from '@/components/layout/Footer';
+
+const seo = {
+  title: 'HVAC FAQs | MKS Rural Services Fernvale & Lockyer Valley',
+  description: 'Common refrigeration and air conditioning questions answered by MKS Rural Services. Learn about response times, licensing, maintenance intervals, and contract options across Queensland.',
+  image: '/og-image.png',
+  canonicalURL: Astro.site + Astro.url.pathname,
+};
+
+const faqs = [
+  {
+    question: 'Where does MKS Rural Services operate?',
+    answer:
+      'We are based in Fernvale and regularly travel through the Lockyer Valley, Somerset Region, and surrounding rural communities. For larger projects we can schedule work further afield — call to discuss the travel component.'
+  },
+  {
+    question: 'Do you provide emergency breakdown support?',
+    answer:
+      'Yes. Phone 0405 837 584 and we will triage the situation. Our mobile workshop is stocked with common compressor, fan, and control parts so most repairs are completed during the first visit.'
+  },
+  {
+    question: 'Are you licensed and insured?',
+    answer:
+      'Absolutely. We hold a QBCC mechanical services contractor licence and maintain all required insurances. Every job is documented with before/after checks and compliance notes where applicable.'
+  },
+  {
+    question: 'Can you help plan a new refrigeration or AC system?',
+    answer:
+      'We handle the lot — heat-load calculations, equipment selection, installation, commissioning, and training your team. You receive a written handover with warranty and maintenance recommendations.'
+  },
+  {
+    question: 'How often should equipment be serviced?',
+    answer:
+      'Most clients choose quarterly or biannual maintenance. High-duty sites like cold rooms or dusty agricultural sheds often benefit from monthly inspections. We will help you map out the right cadence.'
+  },
+  {
+    question: 'Do you offer maintenance contracts or retainers?',
+    answer:
+      'Yes. Formal contracts secure priority booking, predictable pricing, and support our plan to employ apprentices for faster response times. Ask for a tailored proposal at admin@mksruralservices.com.'
+  },
+  {
+    question: 'How transparent is your pricing?',
+    answer:
+      'Every quote lists labour, travel, and parts separately. If new information emerges mid-job, we stop, explain the options, and only proceed after approval. No surprises.'
+  },
+  {
+    question: 'Can you provide documentation for insurance or compliance?',
+    answer:
+      'We issue written service reports, photos, and refrigerant records after every visit. These notes help with warranty claims, council audits, and insurance submissions.'
+  }
+];
+---
+
+<Layout {...seo}>
+  <Header />
+  <main class="bg-white">
+    <section class="bg-gradient-to-b from-sky-50 via-white to-slate-100 py-20">
+      <div class="container mx-auto max-w-4xl px-4 text-center space-y-4">
+        <p class="text-sm font-semibold uppercase tracking-wide text-sky-700">Frequently Asked Questions</p>
+        <h1 class="text-3xl md:text-5xl font-bold text-slate-900">Straight answers from Mark and the team</h1>
+        <p class="text-lg text-slate-700">
+          We have gathered the questions locals ask most often. Can’t see what you need? Call and we will talk it through — no worries.
+        </p>
+      </div>
+    </section>
+
+    <section class="py-16">
+      <div class="container mx-auto max-w-5xl px-4 space-y-6">
+        {faqs.map((item) => (
+          <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm" key={item.question}>
+            <h2 class="text-xl font-semibold text-slate-900">{item.question}</h2>
+            <p class="mt-3 text-base text-slate-700">{item.answer}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Layout>

@@ -1,0 +1,261 @@
+---
+import Layout from '../layouts/main.astro';
+import Header from '@/components/layout/Header';
+import Footer from '@/components/layout/Footer';
+
+const seo = {
+  title: 'Project Success Stories | MKS Rural Services Queensland',
+  description: 'Explore detailed HVAC project reports from MKS Rural Services, including agricultural cold rooms, engineering workshops, marine retrofits, professional maintenance programs, and bespoke system designs.',
+  image: '/og-image.png',
+  canonicalURL: Astro.site + Astro.url.pathname,
+};
+
+const projects = [
+  {
+    title: 'Cold room recovery for Lockyer Valley farm',
+    location: 'Gatton, QLD',
+    summary:
+      'Diagnosed a compressor failure ahead of harvest, restored cooling with stocked parts, and introduced a preventative coil cleaning program.',
+    slug: 'cold-room-recovery',
+    outcomes: [
+      'Product loss reduced to less than 2% during peak harvest.',
+      'Energy consumption improved by 18% after coil cleaning program.',
+      'Farm now runs quarterly preventative visits aligned with crop cycles.'
+    ],
+    testimonial: '“Mark picked up straight away, arrived with the right parts, and made sure we had a back-up plan. You cannot get better service.”',
+    image: '/service/service-maintenance-1.jpg',
+    imageAlt: 'Technician cleaning refrigeration coils in a cold room.'
+  },
+  {
+    title: 'Workshop air conditioning upgrade',
+    location: 'Esk, QLD',
+    summary:
+      'Designed and installed a zoned ducted system with smart controls to stabilise temperatures for precision tooling and staff comfort.',
+    slug: 'workshop-air-conditioning-upgrade',
+    outcomes: [
+      'Temperature variance reduced from 10°C to under 3°C.',
+      'Staff productivity and morale improved during summer months.',
+      'Project qualified for manufacturer efficiency rebates and warranty extensions.'
+    ],
+    testimonial: '“The MKS crew worked around our shift changes, kept the place tidy, and handed over with clear documentation. Genuine professionals.”',
+    image: '/og-image.png',
+    imageAlt: 'Workshop air conditioning upgrade illustration.'
+  },
+  {
+    title: 'Marine HVAC retrofit for charter vessel',
+    location: 'Moreton Bay, QLD',
+    summary:
+      'Retrofitted marine-grade HVAC components, upgraded insulation, and implemented a maintenance window aligned with charter schedules.',
+    slug: 'marine-hvac-retrofit',
+    outcomes: [
+      'Cabin noise reduced by 35%, improving guest experience.',
+      'Climate control performance rated “excellent” by passengers post-upgrade.',
+      'Maintenance now completed during routine docking, eliminating cancellations.'
+    ],
+    testimonial: '“MKS handled everything from sourcing marine parts to final testing. Honest updates all the way through.”',
+    image: '/og-image.png',
+    imageAlt: 'Marine HVAC retrofit case study graphic.'
+  },
+  {
+    title: 'Service, maintenance & coil cleaning programs',
+    location: 'Lockyer Valley & Somerset Regions',
+    summary:
+      'Rolled out comprehensive maintenance contracts covering coil sanitisation, pest protection, and proactive system optimisation for domestic and commercial clients.',
+    slug: 'service-maintenance-programs',
+    outcomes: [
+      'Improved indoor air quality through regular indoor unit sanitisation.',
+      'Reduced emergency call-outs thanks to early detection of wear and corrosion.',
+      'Priority scheduling and discounted rates delivered to contract customers.'
+    ],
+    testimonial: '“Our systems now run cleaner, cheaper, and with far fewer surprises. The maintenance reports make budgeting easy.”',
+    image: '/service/service-maintenance-2.jpg',
+    imageAlt: 'Technician servicing outdoor air conditioning condenser coils.'
+  },
+  {
+    title: 'System design & installation engineering',
+    location: 'Queensland wide',
+    summary:
+      'Engineered and installed right-sized ducted and split systems with professional commissioning, pest protection, and transparent pricing.',
+    slug: 'system-design-installation',
+    outcomes: [
+      'Right-sized equipment prevents short cycling and protects long-term performance.',
+      'Heat-load calculations and duct design deliver balanced comfort for every zone.',
+      'Mandatory vacuum testing and sealing provide superior reliability from day one.'
+    ],
+    testimonial: '“The new system runs quietly, holds temperature perfectly, and the install crew explained every step. True professionals.”',
+    image: '/og-image.png',
+    imageAlt: 'HVAC system design and installation planning session.'
+  },
+  {
+    title: 'Ducted comfort upgrade for a rural homestead',
+    location: 'Fernvale, QLD',
+    summary:
+      'Designed a slimline ducted system with zoned control to suit a heritage homestead, complete with pest deterrents and discreet finishes.',
+    slug: 'design-project-1',
+    outcomes: [
+      'Temperature variance cut to within 1.5°C across the home.',
+      'Energy use dropped 12% compared with the previous patchwork of units.',
+      'Pest-related faults eliminated thanks to sealed penetrations.'
+    ],
+    testimonial: '“The system is invisible, the house finally feels even, and geckos are no longer an issue.”',
+    image: '/design/design-project-1.jpg',
+    imageAlt: 'Ducted air conditioning integrated into a homestead living area.'
+  },
+  {
+    title: 'Multi-head split system for a heritage cottage',
+    location: 'Lowood, QLD',
+    summary:
+      'Delivered targeted comfort with a three-port multi-head split system and custom-colour pipe covers to preserve the cottage façade.',
+    slug: 'design-project-2',
+    outcomes: [
+      'Independent comfort for home office, bedrooms, and living zones.',
+      'Street façade preserved with concealed pipework and drains.',
+      'Pest ingress stopped through sealed penetrations and deterrents.'
+    ],
+    testimonial: '“The install blends perfectly with the cottage and each room is comfortable all day.”',
+    image: '/design/design-project-2.jpg',
+    imageAlt: 'Outdoor multi-head split system installation on a heritage cottage.'
+  },
+  {
+    title: 'Retail fit-out HVAC design',
+    location: 'Gatton Marketplace, QLD',
+    summary:
+      'Concealed bulkhead system with linear diffusers keeps a boutique retail tenancy comfortable despite extensive glazing.',
+    slug: 'design-project-3',
+    outcomes: [
+      'Comfort maintained within ±1°C despite afternoon solar gain.',
+      'Ceiling aesthetics preserved to suit premium merchandising.',
+      'Energy use tracked through BMS integration for landlord reporting.'
+    ],
+    testimonial: '“Exactly the look and comfort we wanted—customers notice the products, not the air con.”',
+    image: '/design/design-project-3.jpg',
+    imageAlt: 'Retail HVAC bulkhead design with ceiling diffusers.'
+  },
+  {
+    title: 'Workshop HVAC & ventilation for agricultural machinery',
+    location: 'Esk, QLD',
+    summary:
+      'Hybrid ventilation and conditioned air keep an agricultural workshop cooler, cleaner, and compliant during heavy machinery repairs.',
+    slug: 'design-project-4',
+    outcomes: [
+      'Ambient temperatures dropped 6°C during peak afternoons.',
+      'Targeted fume extraction improved safety compliance.',
+      'Technician productivity increased thanks to better air quality.'
+    ],
+    testimonial: '“The shop is cooler, cleaner, and the crew can work full shifts without heat fatigue.”',
+    image: '/design/design-project-4.jpg',
+    imageAlt: 'Industrial workshop HVAC ducts and ventilation.'
+  },
+  {
+    title: 'Medical clinic HVAC fit-out',
+    location: 'Somerset Region, QLD',
+    summary:
+      'Installed quiet cassette and ducted systems with enhanced filtration to support infection control in a new medical practice.',
+    slug: 'design-project-5',
+    outcomes: [
+      'Consult rooms maintain near-silent comfort for patients.',
+      'Fresh-air intake meets clinic hygiene policies.',
+      'Maintenance access allows filter changes before consulting hours.'
+    ],
+    testimonial: '“Patients notice how calm and comfortable the rooms feel—exactly what we hoped for.”',
+    image: '/design/design-project-5.jpg',
+    imageAlt: 'Medical clinic HVAC diffusers and lighting integration.'
+  },
+  {
+    title: 'Hospitality HVAC upgrade for a country pub',
+    location: 'Somerset Region, QLD',
+    summary:
+      'Engineered a multi-zone hospitality solution covering a sports bar, dining room, and enclosed function space.',
+    slug: 'design-project-6',
+    outcomes: [
+      'Function space now holds comfort during sell-out events.',
+      'Bar patrons experience cleaner air with reduced kitchen spillover.',
+      'Maintenance can be completed between lunch and dinner service.'
+    ],
+    testimonial: '“Weekends are busy but the rooms stay comfortable and the air stays fresh.”',
+    image: '/design/design-project-6.jpg',
+    imageAlt: 'Hospitality venue with new HVAC diffusers.'
+  },
+  {
+    title: 'Climate control for agricultural packing shed',
+    location: 'Lockyer Valley, QLD',
+    summary:
+      'Introduced evaporative cooling, destratification, and air curtains to stabilise produce packing lanes in a dusty environment.',
+    slug: 'design-project-7',
+    outcomes: [
+      'Produce temperatures stabilised through the packing workflow.',
+      'Worker comfort improved, reducing heat-related breaks.',
+      'Filters now last full service intervals due to pre-filtration measures.'
+    ],
+    testimonial: '“The shed stays cooler, the produce holds up, and our team is happier on long shifts.”',
+    image: '/design/design-project-7.jpg',
+    imageAlt: 'Agricultural packing shed with climate control equipment.'
+  },
+  {
+    title: 'Marina operations office HVAC retrofit',
+    location: 'Moreton Bay, QLD',
+    summary:
+      'Retrofitted a coastal marina office with marine-rated equipment, humidity control, and pest deterrents to protect critical systems.',
+    slug: 'design-project-8',
+    outcomes: [
+      'Humidity maintained between 50–55% to protect navigation equipment.',
+      'Corrosion-resistant components extend system life.',
+      'Staff and visitors enjoy quieter, more comfortable spaces.'
+    ],
+    testimonial: '“The office finally feels dry and comfortable, and salt damage is no longer a worry.”',
+    image: '/design/design-project-8.png',
+    imageAlt: 'Marina office HVAC design blueprint.'
+  }
+];
+---
+
+<Layout {...seo}>
+  <Header />
+  <main class="bg-white">
+    <section class="bg-gradient-to-b from-sky-50 via-white to-slate-100 py-20">
+      <div class="container mx-auto max-w-4xl px-4 text-center space-y-4">
+        <p class="text-sm font-semibold uppercase tracking-wide text-sky-700">Project Highlights</p>
+        <h1 class="text-3xl md:text-5xl font-bold text-slate-900">Stories that show our country care in action</h1>
+        <p class="text-lg text-slate-700">
+          From emergency call-outs to long-term maintenance programs and engineered installs, see how Queensland neighbours rely on MKS Rural Services to keep refrigeration and HVAC assets performing.
+        </p>
+      </div>
+    </section>
+
+    <section class="py-16">
+      <div class="container mx-auto max-w-6xl px-4 grid gap-8 md:grid-cols-2">
+        {projects.map((project) => (
+          <a
+            key={project.slug}
+            href={`/projects/${project.slug}`}
+            class="group rounded-3xl border border-slate-200 bg-white p-6 shadow-sm transition-transform hover:-translate-y-1 hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-600"
+          >
+            <div class="aspect-[3/2] w-full overflow-hidden rounded-2xl bg-slate-100">
+              <img
+                src={project.image}
+                alt={project.imageAlt}
+                class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                loading="lazy"
+              />
+            </div>
+            <div class="mt-6 space-y-4">
+              <div class="flex items-center justify-between text-sm font-semibold uppercase tracking-wide text-sky-700">
+                <span>{project.location}</span>
+                <span>View report →</span>
+              </div>
+              <h2 class="text-2xl font-semibold text-slate-900">{project.title}</h2>
+              <p class="text-base text-slate-700">{project.summary}</p>
+              <ul class="space-y-2 text-sm text-slate-600">
+                {project.outcomes.map((outcome) => (
+                  <li key={outcome}>• {outcome}</li>
+                ))}
+              </ul>
+              <blockquote class="border-l-4 border-sky-600 pl-4 text-sm italic text-slate-700">{project.testimonial}</blockquote>
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Layout>
